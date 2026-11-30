@@ -437,8 +437,10 @@
         //datum prüfen
         const today = new Date();
         const dateToday = today.toLocaleDateString('de-DE');
+        console.log("datetoday: ", dateToday);
+        console.log("challengestartDate: ", challengeStartDate); //schreibt datum in format yyyy-mm-dd
         
-        if (challengeStartDate === dateToday.toDateString()) {
+        if (challengeStartDate === dateToday) {
             console.log("true");
         } else {
             console.log("false");
