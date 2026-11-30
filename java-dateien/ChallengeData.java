@@ -8,7 +8,7 @@ public class ChallengeData {
     public int goal;
     public String imagePath;
     public String imagePathReward;
-
+//test komment
     public ChallengeData(
                 int challengeID,
                 String challengeName, 
