@@ -4,6 +4,9 @@ Strava-plus is a project that allows you to analyze your cycling training. The m
 
 The project is written in Java, CSS, HTML, and SQL.
 
+# Kompilierung und Starten der Anwendung
+* 
+
 # There are five main files:
 
 * SimplePostServer.java

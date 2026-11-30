@@ -1,12 +1,9 @@
 *.class
 *.log
-*.jar
 /docker
 /bash
-/bilds
-/bilds_medals
 /datenauswertung
-/db
+
 /docker
 /images
 /Organisatorisches fürs projekt

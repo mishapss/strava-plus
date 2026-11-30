@@ -1,0 +1,30 @@
+-- database: c:\Users\MikhailLeshchenko\strava_plus\db\test.db
+
+UPDATE challenges 
+SET challengeProgress = 0, progressValue = 0, status = 0 
+WHERE challengeID IN (1, 2, 7, 8,3,4,5,6,9,10);
+
+DELETE FROM heart_zone;
+DELETE FROM training;
+DELETE FROM users;
+DELETE FROM challengeUserTable;
+
+ALTER TABLE training ADD userID INTEGER;
+
+ALTER TABLE users ADD maxElevationGain REAL;
+
+ALTER TABLE users ADD trainingLoad INTEGER;
+
+ALTER TABLE users ADD hashedPassword TEXT;
+ 
+
+
+CREATE TABLE IF NOT EXISTS user_files (
+    fileID INTEGER PRIMARY KEY AUTOINCREMENT,
+    userID INTEGER NOT NULL,
+    originalFileName TEXT NOT NULL,
+    filePath TEXT NOT NULL,
+    uploadDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
