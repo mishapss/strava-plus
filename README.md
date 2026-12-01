@@ -14,6 +14,7 @@ The project is written in Java, CSS, HTML, and SQL.
     - db
     - html
     - images
+    - startfile.sh
 * Nach dem Herunterladen der genannten Ordner, soll man die Ordnern in einem Projektverzeichnis ablegen
 * In cmd: 
     - in das Projektverzeichnis wechseln 
