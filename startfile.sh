@@ -13,4 +13,3 @@ UPLOADER_PID=$!
 
 echo "Server läuft (PID $SERVER_PID, FileUploader PID $UPLOADER_PID)"
 wait "$SERVER_PID"
- & "C:\Program Files\Git\bin\bash.exe" startfile.sh
