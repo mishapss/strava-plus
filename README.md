@@ -5,7 +5,21 @@ Strava-plus is a project that allows you to analyze your cycling training. The m
 The project is written in Java, CSS, HTML, and SQL.
 
 # Kompilierung und Starten der Anwendung
-* 
+* Für das Kompilieren und Starten der Anwendung über cmd muss Git for Windows und ein JDK auf dem System installiert werden (beim Ausführen der Befehlen "javac -version", "java -version" und "git --version" findet man in der Ausgabe eine Git- und JDK-Version).
+* Wenn alles Benötigte erfolgreich installiert wurde, soll der Nutzer folgende Ordner aus GitHub-Repository (https://github.com/mishapss/strava-plus) runterladen: 
+    - lib
+    - java-dateien
+    - bilds
+    - bilds_medals
+    - db
+    - html
+    - images
+* Nach dem Herunterladen der genannten Ordner, soll man die Ordnern in einem Projektverzeichnis ablegen
+* In cmd: 
+    - in das Projektverzeichnis wechseln 
+    - den Befehl "C:\Program Files\Git\bin\bash.exe" startfile.sh ausführen
+* Im Browser die Seite "http://localhost:8000/login" aufrufen
+
 
 # There are five main files:
 
