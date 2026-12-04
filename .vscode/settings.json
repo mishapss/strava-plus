@@ -18,5 +18,6 @@
     ],
     "files.encoding": "utf8",
     //"files.autoGuessEncoding": false,
-    "files.eol": "\n"
+    "files.eol": "\n",
+    "java.configuration.updateBuildConfiguration": "interactive"
 }
