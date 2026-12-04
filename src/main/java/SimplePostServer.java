@@ -543,7 +543,7 @@ public class SimplePostServer{
                     String contentType = Files.probeContentType(filePath);
                     if (contentType == null) {
                         contentType = "image/jpeg";
-                    }
+                    } //ad
 
                     byte[] bytes = Files.readAllBytes(filePath);
                     exchange.getResponseHeaders().set("Content-Type", contentType);
