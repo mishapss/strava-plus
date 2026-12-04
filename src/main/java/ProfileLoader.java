@@ -212,19 +212,12 @@ public class ProfileLoader {
             
             while (rs.next()) {
                 String photoFilePath = rs.getString("photoFilePath"); // images\1795704679333_avatar.jpg
-                System.out.println("photoFilePath: " + photoFilePath);
-
+                
                 Path endPhotoFilePath = Path.of("/").resolve(photoFilePath);
-                System.out.println("endPhotoFilePath: " + endPhotoFilePath);
-
+                
                 String normalizedPhotoFilePath = endPhotoFilePath.toString().replace("\\", "/");
-                System.out.println("normalizedPhotoFilePath: " + normalizedPhotoFilePath);
-
-                String avatarUrl = normalizedPhotoFilePath;
                 
-                
-
-                
+                String avatarUrl = normalizedPhotoFilePath;               
 
                 list.add(new ProfileData(
                     rs.getInt("userID"),
@@ -252,7 +245,6 @@ public class ProfileLoader {
                     maxTrainingLoad,
                     maxTrainingLoadFileName,
                     avatarUrl,
-                    //rs.getString("photoFilePath"),
                     rs.getString("username")
                 ));
                 
@@ -262,28 +254,9 @@ public class ProfileLoader {
         } catch (SQLException f) {
             f.printStackTrace();
         }
-        //List<ProfileData> sliced = list.subList(2,4);
-        //System.out.println("sliced: " + sliced);
+
         return list;
     }
-
-//String photoFilePath    
-// images\1795704679333_avatar.jpg -> relativePath
-
-// c:\Users\MikhailLeshchenko\strava_plus\target\classes
-// images\1795704679333_avatar.jpg -> relativePath
-// filePath: target\classes\images\...
-// basedir: c:\Users\MikhailLeshchenko\strava_plus\target\classes
-
-//filePath:
-// 
-// System.out.println("filePath: " + filePath);
-
-// basedir:
-// Path baseDir = Path.of("target/classes").toAbsolutePath().normalize(); // ermittelt den Pfad zum Ordner
-// System.out.println("basedir: " + baseDir); //debug
-
-
 
     public static List<TrainingEntry> getDistanceInMonthforChart() { //bekommt Distanz für jedes Monat aus DB
         List<TrainingEntry> list = new ArrayList<>();

@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -119,8 +120,10 @@ public class SimplePostServer{
                     if (query != null && query.startsWith("file=")) {
                         filePath = java.net.URLDecoder.decode(query.substring(5), StandardCharsets.UTF_8);
                     }
+                    System.out.println("bestMetrick filePath: " + filePath);
 
                     if (!filePath.isEmpty()) {
+                        System.out.println("!filePath.isEmpty(): " + !filePath.isEmpty());
                         XmlReader.loadGpx(filePath);
                         savedGeoJson = XmlReader.geoJsonData;
                         exchange.sendResponseHeaders(200, -1);
@@ -488,25 +491,43 @@ public class SimplePostServer{
                     JsonNode jsonNode = mapper.readTree(stringBytes);
 
                     String field = jsonNode.get("field").asText();
+                    System.out.println("field: " + field); //debug
                     String value = jsonNode.get("value").asText();
+                    System.out.println("value: " + value); //debug
 
                     List<String> allowedFields = List.of("name", "secondName", "age", "sex", "weight", "height", "maxHR", "restingHR");
+                    System.out.println("!allowedFields.contains(field): " + !allowedFields.contains(field)); //debug
+
                     if (!allowedFields.contains(field)) {
                         exchange.sendResponseHeaders(400, -1); // Bad Request bei ungültigem Spaltennamen
                         return;
                     }
+
+                    int userID = UserSession.getCurrentUserID();
                     
+                    System.out.println("schritt 1"); //debug
                     String sqlQueryToChangeData = "UPDATE users SET " + field + " = ? WHERE userID = ?";
 
                     try (var conn = DriverManager.getConnection(url); 
+                        
                         PreparedStatement pstmt = conn.prepareStatement(sqlQueryToChangeData)) {
+                        System.out.println("url: " + url);
+                        System.out.println("schritt 2"); //debug
 
                         pstmt.setString(1, value); 
-                        pstmt.setInt(2, 1);        
+                        pstmt.setInt(2, userID);        
 
                         pstmt.executeUpdate();
+
+                        int updatedRows = pstmt.executeUpdate();
+                        System.out.println("Aktualisierte Zeilen: " + updatedRows); //ausgabe: 0
+
+                        System.out.println("schritt 3"); //debug
+                    } catch (SQLException e) {
+                        e.printStackTrace();
                     }
 
+                    System.out.println("schritt 4"); //debug
                     exchange.sendResponseHeaders(200, -1);
 
                 } catch (Exception e) {
@@ -641,17 +662,13 @@ public class SimplePostServer{
         server.createContext("/bilds", exchange -> {
             if ("GET".equalsIgnoreCase(exchange.getRequestMethod())) { // prüft ob der user den server anspricht
                 String requestPath = exchange.getRequestURI().getPath(); //holt die genaue aufgerufene URL
-                System.out.println("requestPath: " + requestPath);
-                
+                                
                 String relativePath = requestPath.startsWith("/") ? requestPath.substring(1) : requestPath; //löscht das "/" ganz am anfang
-                System.out.println("relativePath: " + relativePath);
-
-                Path filePath = Path.of("target/classes").resolve(relativePath).normalize(); //hängt "target/classes" am anfang an und löscht alle ".", falls jemand sie hinzugefügt hat
-                System.out.println("filePath: " + filePath);
                 
+                Path filePath = Path.of("target/classes").resolve(relativePath).normalize(); //hängt "target/classes" am anfang an und löscht alle ".", falls jemand sie hinzugefügt hat
+                                
                 Path baseDir = Path.of("target/classes").toAbsolutePath().normalize(); // ermittelt den Pfad zum Ordner
-                System.out.println("basedir: " + baseDir); //debug
-
+                
                 if (filePath.toAbsolutePath().normalize().startsWith(baseDir) && Files.exists(filePath) && !Files.isDirectory(filePath)) { //verhindert, dass niemand außerhalb von target/classes die dateien herunterlädt
                     String contentType = Files.probeContentType(filePath);
                     if (contentType == null) {
